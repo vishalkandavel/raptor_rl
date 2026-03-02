@@ -1,54 +1,85 @@
-\# Robust Adversarial Portfolio Training with Reinforcement Learning (RAPTOR-RL)
+# RAPTOR-RL: Robust Adversarial Portfolio Training via Optimization and Reinforcement Learning
 
-
+## Overview
 
 This project implements a reinforcement learning framework for portfolio allocation under adversarial market conditions.
 
+The objective is to learn portfolio policies that remain stable when asset returns are perturbed by an adversarial agent. The framework models a min-max optimization problem where a portfolio agent and an adversarial network interact during training to improve robustness.
 
+The approach combines reinforcement learning, adversarial training, and financial portfolio theory to study decision making under uncertainty.
 
-The goal is to learn portfolio policies that remain stable when asset returns are perturbed by an adversarial agent.
+## Key Objectives
 
+- Develop a portfolio allocation environment based on historical asset returns
+- Train an Actor-Critic agent that outputs portfolio weights using a Dirichlet distribution
+- Introduce an adversarial network that perturbs market returns
+- Implement min-max training between the portfolio agent and adversary
+- Evaluate robustness under normal and adversarial scenarios
 
+## Methodology
 
-Main components:
+The framework consists of two interacting agents:
 
+Portfolio Agent:
+- Actor-Critic reinforcement learning architecture
+- Generates portfolio weights subject to allocation constraints
+- Optimizes long-term cumulative returns
 
+Adversarial Agent:
+- Neural network that perturbs asset returns
+- Attempts to degrade portfolio performance
+- Encourages robust policy learning
 
-\- Portfolio environment based on historical returns
+Training follows a min-max optimization procedure where:
 
-\- Actor-Critic policy with Dirichlet portfolio weights
+- The portfolio agent maximizes reward
+- The adversary maximizes portfolio loss
 
-\- Adversarial network that perturbs returns
+This interaction improves stability and robustness of learned strategies.
 
-\- Min-max training between portfolio agent and adversary
+## Repository Structure
 
-\- Evaluation under normal and adversarial conditions
+```
+raptor-rl/
+│── src/
+│     train.py
+│     environment.py
+│     models.py
+│
+│── data/
+│     all_stocks.csv
+│
+│── results/
+│
+│── README.md
+```
 
+## Installation
 
+```bash
+pip install -r requirements.txt
+```
 
-\## How to run
+## Usage
 
+Place `all_stocks.csv` in the project root directory and run:
 
-
-Place `all\_stocks.csv` in the project root and run:
-
-
-
+```bash
 python src/train.py
+```
 
+Results and training outputs are saved in the `results` folder.
 
+## Applications
 
-Results are saved in the `results` folder.
+- Robust portfolio optimization
+- Algorithmic trading research
+- Adversarial machine learning in finance
+- Risk-sensitive reinforcement learning
+- Quantitative asset management
 
-
-
-\## Author
-
-
+## Author
 
 Vishal K  
-
-BITS Pilani Hyderabad
-
+BITS Pilani Hyderabad  
 Finance | Machine Learning | Quantitative Finance Enthusiast
-
